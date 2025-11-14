@@ -1,16 +1,26 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 function App() {
-  let [ding, setding] = useState(null);
+    let [result, setResult] = useState(0);
 
-  function sqr(num) {
-    return num * num;
-  }
-  return (
-    <>
-      <input onChange={(e) => setding(sqr(e.target.value))} />
-      <p>{ding}</p>
-    </>
-  );
+    function add() {
+        return result + 1;
+    }
+    function sub() {
+        return result - 1;
+    }
+    function fac() {
+        let num = result;
+        for (let i = num - 1; i > 0; i--) {
+            num = num * i;
+        }
+        return num;
+    }
+    return <>
+        <p>{result}</p>
+        <button onClick={() => { setResult(add()) }}>Add</button>
+        <button onClick={() => { setResult(sub()) }}>sub</button>
+        <button onClick={() => { setResult(fac()) }}>fac</button>
+    </>;
 }
 export default App
